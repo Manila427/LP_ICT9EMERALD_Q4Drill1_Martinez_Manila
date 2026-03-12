@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRILL 1</title>
+
+     <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background: rgb(164, 163, 134)
+        }
+
+        .container{
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 1px solid black;
+        }
+
+        input{
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+        button{
+            padding: 8px 15px;
+        }
+        
+        .output{
+            margin-top: 15px;
+            text-align: left;
+
+        }
+
+    </style>
+
+
+</head>
+<body>
+
+    <div class="container">
+        <h2> Electricity Consumption Classifier </h2>
+        <input type="number" id="score" placeholder="Enter 
+Consumption (kWh)">
+        <br>
+        <button onclick="classifyConsumption()" style="background-color: yellow;"> Consumption Classification </button>
+        <div class="output">
+            <p id="status"> </p>
+            <p id="consumption"> </p>
+        </div>
+        <script>
+            function classifyConsumption() {
+                var input = document.getElementById("score").value;
+                var consumption = Number(input);
+
+
+                if(classifyConsumption === ""){
+                    alert("Input kilowatt per hour.")
+                    return;
+                }
+
+                var consumption = Number(input);
+                var passStatus = "";
+
+                if (consumption <= 100) {
+                    passStatus ="Lifeline Consumer: Discounted electricity rates";
+                } else if{
+                        (consumption <= 200){
+                            passStatus ="Low Consumption: Normal residential rates";
+                }
+
+                }  else if{
+                        (consumption <= 300){
+                            passStatus ="Average Consumption: Typical electricity rates";
+                }  else if{
+                        (consumption <= 500){
+                            passStatus ="High Consumption: Higher electricity usage";
+                }  else {
+
+                        passStatus ="Very High Consumption: Heavy electricity rates";
+                }
+
+
+                document.getElementById("status").innerHTML=passStatus;
+                document.getElementById("consumption").innerHTML="Consumption: " + consumption + " kWh";
+            }
+        
+
+        </script>
+
+
+
+    
+</body>
+</html>
